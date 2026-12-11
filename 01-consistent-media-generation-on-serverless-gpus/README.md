@@ -85,6 +85,7 @@ One page per lesson at the module root, all code flat in `code/` (files import e
     ├── nb-first-generation-local.ipynb   # 02: your laptop → Endpoint
     ├── nb-first-generation-devlab.ipynb  # 02: JupyterLab on a GPU
     ├── nb-emma-gift.ipynb                # follow-up to 02: Emma's card, one asset per modality, one Endpoint each
+    ├── nb-bet-slip-variants.ipynb        # optional: one pre-built slip in ten visual styles
     ├── image.py                          # 02: ImageGenerator client (generate_image), comparison strip, request_id
     ├── share_card.py                     # 02: the share card image
     ├── batch_inference.py                # 03, 04: Santa's gift cards for N kids in one Job: text, illustration, card, clip, greeting, mix
@@ -114,6 +115,15 @@ Do this once, before any lesson in this module. Every lesson needs steps 1–3, 
 Endpoint URL and token: the notebooks ask for them and save them to `code/.env`, which only you can read and Git ignores. Never commit tokens or paste them into chats or screenshots.
 
 Stop or delete every Endpoint, Job and JupyterLab when you finish: an Endpoint bills while it's `RUNNING`, even when it serves no requests.
+
+### Building the worker image locally
+
+This is only needed if you want to build your own image in [Lesson 03](03-containers.md); Lesson 04 uses the published image by default. Install [Docker Desktop](https://docs.docker.com/desktop/) for your operating system and start it before running the build command. On macOS, `zsh: command not found: docker` means the Docker CLI is not installed or is not on your `PATH`; installing and opening Docker Desktop provides the CLI and Buildx. Verify they are available:
+
+```bash
+docker --version
+docker buildx version
+```
 
 ### What the module costs
 
